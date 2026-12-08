@@ -70,3 +70,25 @@ Step 5: access the nodejs application from browser
     docker build -t my-app:1.0 .       
     
 The dot "." at the end of the command denotes location of the Dockerfile.
+
+### With Kubernetes
+
+#### To deploy the application to a Kubernetes cluster
+
+Step 1: Create the Kubernetes secret to authenticate with the private Docker registry
+kubectl apply -f docker-secret.yaml
+
+Step 2: Deploy the application using the deployment manifest
+kubectl apply -f deployment.yaml
+
+Step 3: Verify that the pods and services are running
+bash
+kubectl get pods
+kubectl get services
+
+
+
+
+
+
+
